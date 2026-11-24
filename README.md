@@ -1,11 +1,15 @@
-# :rocket: Datadog Terraform Monitors Dashboards
+# :rocket: Datadog Terraform Monitors & Dashboards
+
+<p align="center">
+  <img src="docs/images/architecture-white.jpg" alt="Datadog Architecture Blueprint" width="100%" style="border-radius: 8px;" />
+</p>
 
 <div align="center">
 
 [![Status](https://img.shields.io/badge/status-production--ready-brightgreen?style=for-the-badge&logo=git)]()
-[![Domain](https://img.shields.io/badge/domain-Cloud--Architecture--and--IaC-blueviolet?style=for-the-badge)]()
+[![Domain](https://img.shields.io/badge/domain-Cloud--Observability--and--SRE-blueviolet?style=for-the-badge)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge&logo=github)](https://github.com/T9113/datadog-terraform-monitors-dashboards/pulls)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge&logo=github)](https://github.com/tayyabmasood911/datadog-terraform-monitors-dashboards/pulls)
 [![Security Hardened](https://img.shields.io/badge/security-hardened-red?style=for-the-badge&logo=shield)]()
 
 </div>
@@ -14,45 +18,61 @@
 
 ## :memo: Executive Summary
 
-**Datadog Terraform Monitors Dashboards** is an enterprise-grade production engineering implementation designed for mission-critical deployments. Built to meet stringent requirements for **99.99% availability**, zero-trust security boundaries, automated resilience, and seamless CI/CD delivery.
+**Datadog Terraform Monitors Dashboards** is a production-grade Infrastructure-as-Code (IaC) repository that automates the deployment of mission-critical Datadog observability resources. It codifies Service Level Objectives (SLOs), multi-burn-rate alerting, anomaly detection monitors, composite outage detection, and executive SRE operational cockpits.
 
 Key operational outcomes:
-- **Resilience:** Multi-zone high availability with automated fault detection and recovery.
-- **Scalability:** Elastic horizontal scaling responsive to real-time workload demand.
-- **Security:** Strict adherence to least-privilege RBAC, encrypted communications, and zero committed secrets.
-- **Maintainability:** Modular, declarative configuration aligned with cloud-native industry standards.
+- **Resilience:** Multi-window, multi-burn-rate alerts catch service degradation before error budgets are consumed.
+- **Precision:** Automated anomaly detection and composite monitors eliminate notification fatigue and false positives.
+- **Visibility:** Centralized executive dashboard combining real-time throughput, latency percentiles (p50/p95/p99), error rates, and dependency mapping.
+- **GitOps Rigor:** 100% declarative definitions tested and deployed through standardized CI/CD pipelines.
 
 ---
 
 ## :building_construction: System Architecture
 
 ```text
-+-------------------------------------------------------------------------------+
-|                       Datadog Terraform Monitors Dashboards Architecture Blueprint                    |
-|                                                                               |
-|   [Client Ingress] ===> [API Gateway / Traffic Router (TLS 1.3 / mTLS)]       |
-|                                     |                                         |
-|                                     v                                         |
-|                         [Core Workload Cluster]                               |
-|                         (Multi-Replica / Multi-AZ)                            |
-|                                     |                                         |
-|                 +-------------------+-------------------+                     |
-|                 |                                       |                     |
-|                 v                                       v                     |
-|     [Persistence & Storage Layer]           [Observability & Telemetry Engine]|
-|      (Encrypted at Rest / KMS)              (Prometheus / OTLP / OpenSearch)  |
-+-------------------------------------------------------------------------------+
++---------------------------------------------------------------------------------------------------+
+|                         Datadog Terraform Observability Architecture Blueprint                    |
+|                                                                                                   |
+|   +--------------------------+         +--------------------------+         +-----------------+   |
+|   |   Application Services   |  OTLP   | Datadog Ingestion Engine | Metric  | Timeseries DB   |   |
+|   | (APM, Traces, 5xx Hits)  | ======> |  (Normalization & Tags)  | ======> | & Trace Storage |   |
+|   +--------------------------+         +--------------------------+         +-----------------+   |
+|                 |                                    |                               |            |
+|                 v                                    v                               v            |
+|   +--------------------------+         +--------------------------+         +-----------------+   |
+|   | Host & Container Metrics |         |  SLI / SLO Calculations  |         | Anomaly & ML    |   |
+|   |  (CPU, Memory, IOPS)     |         |   (Rolling 7d/30d/90d)   |         | Outlier Engine  |   |
+|   +--------------------------+         +--------------------------+         +-----------------+   |
+|                                                      |                                            |
+|                                                      v                                            |
+|                                        +--------------------------+                               |
+|                                        |  Terraform Monitor Layer |                               |
+|                                        | - p95 Latency Threshold  |                               |
+|                                        | - HTTP 5xx Error Spike   |                               |
+|                                        | - Fast/Slow SLO Burn Rate|                               |
+|                                        | - Composite Outage Alert |                               |
+|                                        +--------------------------+                               |
+|                                                      |                                            |
+|                                                      v                                            |
+|                                +--------------------------------------+                           |
+|                                |   Incident Escalation & Dashboards   |                           |
+|                                | - PagerDuty P1/P2 Trigger            |                           |
+|                                | - Slack #sre-alerts Channel          |                           |
+|                                | - SRE Operational Cockpit UI         |                           |
+|                                +--------------------------------------+                           |
++---------------------------------------------------------------------------------------------------+
 ```
 
 ---
 
 ## :sparkles: Key Enterprise Capabilities
 
-- :zap: **High Availability & Fault Tolerance:** Eliminates single points of failure via multi-node redundancy and health check probes.
-- :shield: **Zero-Trust Security Posture:** Enforces non-root runtime environments, ephemeral credentials, and automated vulnerability scanning.
-- :chart_with_upwards_trend: **Elastic Autoscaling:** Dynamic resource provisioning based on custom throughput, memory pressure, and queue depth.
-- :mag: **Full-Stack Observability:** Standardized structured telemetry, metrics instrumentation, and distributed request tracing.
-- :package: **GitOps & CI/CD Automation:** Infrastructure and configuration managed declaratively with automated testing and continuous deployment.
+- :zap: **Multi-Window Multi-Burn-Rate Alerts:** Implements Google SRE handbook best practices to trigger pages on rapid budget consumption (14.4x burn rate) and tickets on slow burn (6x burn rate).
+- :shield: **Composite Monitor Correlation:** Interlocks API latency and 5xx error spikes to confirm genuine outages before paging on-call engineers.
+- :chart_with_upwards_trend: **Rolling SLO Calculations:** Tracks 99.9% availability targets across 7-day, 30-day, and 90-day compliance windows.
+- :mag: **Dynamic Anomaly Detection:** Leverages Datadog machine learning algorithms to isolate memory leaks and resource spikes against historical seasonality.
+- :computer: **Automated SRE Dashboarding:** Programmatically constructs multi-widget operational dashboards including latency distributions, throughput graphs, and upstream/downstream service topologies.
 
 ---
 
@@ -60,12 +80,24 @@ Key operational outcomes:
 
 ```text
 .
-|-- config/              # Declarative configuration and environment definitions
-|-- src/                 # Production source code and manifests
-|-- scripts/             # Operational automation, setup, and maintenance scripts
-|-- tests/               # Comprehensive validation and unit test suites
+|-- .github/             # Automated CI workflows for Terraform linting and validation
+|-- config/              # Example environment variable templates
+|-- docs/
+|   `-- images/          # White-theme architectural blueprints and vector diagrams
+|       |-- architecture.svg
+|       `-- architecture-white.jpg
+|-- scripts/             # Operational validation and health check tooling
+|-- tests/               # Python-based syntax and policy validation tests
+|-- .gitattributes       # Linguist configuration ensuring accurate language detection
+|-- dashboards.tf        # Declarative Datadog SRE cockpit dashboard configuration
 |-- LICENSE              # MIT Open Source License
-`-- README.md            # Enterprise architectural documentation
+|-- main.tf              # Provider configuration, latency, error, and composite monitors
+|-- Makefile             # Operational targets for formatting, linting, and testing
+|-- outputs.tf           # Exported monitor IDs, SLO identifiers, and dashboard URLs
+|-- README.md            # Enterprise architectural documentation
+|-- SECURITY.md          # Vulnerability disclosure and security policy
+|-- slo.tf               # Service Level Objectives and burn rate alerting rules
+`-- variables.tf         # Parameterized configuration inputs and thresholds
 ```
 
 ---
@@ -73,23 +105,31 @@ Key operational outcomes:
 ## :zap: Quick Start & Deployment
 
 ### Prerequisites
-- Git `>= 2.40`
-- Docker Engine `>= 24.0` / Cloud CLI (AWS / GCP / Azure / Kubernetes)
+- Terraform `>= 1.5.0`
+- Datadog Account with Admin or SRE role
+- Datadog API Key & Application Key
 
 ### Deployment Steps
 ```bash
 # 1. Clone the repository
-git clone https://github.com/T9113/datadog-terraform-monitors-dashboards.git
+git clone https://github.com/tayyabmasood911/datadog-terraform-monitors-dashboards.git
 cd datadog-terraform-monitors-dashboards
 
-# 2. Inspect and configure environment parameters
-cp config/example.env config/.env
+# 2. Configure authentication credentials
+export DATADOG_API_KEY="your-datadog-api-key"
+export DATADOG_APP_KEY="your-datadog-app-key"
+export DATADOG_API_URL="https://api.datadoghq.com/" # or https://api.datadoghq.eu/
 
-# 3. Validate configurations and syntax
-# Run linters, dry-run validations, or unit test suites
+# 3. Initialize Terraform and validate syntax
+terraform init
+terraform fmt -check
+terraform validate
 
-# 4. Deploy workloads / infrastructure
-# Execute deployment manifests or container runtime
+# 4. Review deployment execution plan
+terraform plan -var="environment=production" -var="service_name=checkout-api"
+
+# 5. Apply the configuration
+terraform apply -auto-approve -var="environment=production" -var="service_name=checkout-api"
 ```
 
 ---
@@ -98,19 +138,23 @@ cp config/example.env config/.env
 
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `ENVIRONMENT` | string | `production` | Deployment environment target (`staging`, `production`) |
-| `LOG_LEVEL` | string | `info` | Structured logging verbosity (`debug`, `info`, `warn`, `error`) |
-| `METRICS_ENABLED` | boolean | `true` | Enables real-time Prometheus / OpenTelemetry telemetry export |
-| `TLS_MIN_VERSION` | string | `TLSv1.3` | Minimum allowable TLS protocol version for network traffic |
+| `datadog_api_key` | string (sensitive) | *Required* | Datadog API Key used for authenticated API interaction |
+| `datadog_app_key` | string (sensitive) | *Required* | Datadog Application Key for resource modification |
+| `datadog_api_url` | string | `https://api.datadoghq.com/` | Target Datadog datacenter endpoint |
+| `environment` | string | `production` | Deployment environment tier (`production`, `staging`) |
+| `service_name` | string | `core-api` | Target APM service identifier to bind monitors and metrics |
+| `alert_recipients` | list(string) | `["@pagerduty-production", "@slack-sre-alerts"]` | Escalation channels and notification targets |
+| `p95_latency_threshold_sec` | number | `0.5` | p95 response time threshold in seconds before triggering alert |
+| `error_rate_threshold_percent` | number | `1.0` | 5xx HTTP error percentage threshold triggering high-priority alert |
 
 ---
 
 ## :lock: Security, Compliance & Governance
 
-1. **Least-Privilege Execution:** Services run under restricted service accounts with zero root permissions.
-2. **Encrypted Data In-Flight & At-Rest:** AES-256 / KMS envelope encryption for persistent state and TLS 1.3 for network transport.
-3. **Automated Supply Chain Security:** All dependencies and container images verified against CVE databases using Trivy and Semgrep.
-4. **Zero-Secret Guarantee:** No hardcoded tokens, passwords, or private keys exist in this codebase.
+1. **Zero Hardcoded Secrets:** All API and application keys are consumed dynamically via environment variables or secret vaults.
+2. **Strict Least-Privilege Scoping:** Datadog application keys must be scoped exclusively to monitor and dashboard management privileges.
+3. **Audit Trail Logging:** All configuration alterations are committed through git history and tracked within Datadog Event Stream audit logs.
+4. **Resilient Notification Delivery:** Critical monitors leverage multi-channel notification paths to guarantee on-call alerting during network partitioning.
 
 ---
 
@@ -118,7 +162,7 @@ cp config/example.env config/.env
 
 **Tayyab Masood**  
 Cloud Solutions Architect & Senior DevOps Engineer  
-- :globe_with_meridians: **GitHub:** [@T9113](https://github.com/T9113)  
+- :globe_with_meridians: **GitHub:** [@tayyabmasood911](https://github.com/tayyabmasood911)  
 - :scroll: **Certification:** AWS Certified Solutions Architect - Associate  
 
 ---
