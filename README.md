@@ -24,7 +24,7 @@ Key operational outcomes:
 - **Resilience:** Multi-window, multi-burn-rate alerts catch service degradation before error budgets are consumed.
 - **Precision:** Automated anomaly detection and composite monitors eliminate notification fatigue and false positives.
 - **Visibility:** Centralized executive dashboard combining real-time throughput, latency percentiles (p50/p95/p99), error rates, and dependency mapping.
-- **GitOps Rigor:** 100% declarative definitions tested and deployed through standardized CI/CD pipelines.
+- **GitOps Rigor:** Declarative monitor, SLO, and dashboard definitions validated in CI via `terraform fmt`, `terraform validate`, and `pytest`.
 
 ---
 
@@ -86,9 +86,12 @@ Key operational outcomes:
 |   `-- images/          # White-theme architectural blueprints and vector diagrams
 |       |-- architecture.svg
 |       `-- architecture-white.jpg
-|-- scripts/             # Operational validation and health check tooling
-|-- tests/               # Python-based syntax and policy validation tests
+|-- examples/
+|   `-- complete/        # Runnable example invoking the root module
+|-- tests/               # Python-based structural validation tests
 |-- .gitattributes       # Linguist configuration ensuring accurate language detection
+|-- .gitignore           # Ignore state, tfvars, and local caches
+|-- backend.tf.example   # Remote S3 state backend template
 |-- dashboards.tf        # Declarative Datadog SRE cockpit dashboard configuration
 |-- LICENSE              # MIT Open Source License
 |-- main.tf              # Provider configuration, latency, error, and composite monitors
@@ -131,6 +134,10 @@ terraform plan -var="environment=production" -var="service_name=checkout-api"
 # 5. Apply the configuration
 terraform apply -auto-approve -var="environment=production" -var="service_name=checkout-api"
 ```
+
+### Live Dashboard Screenshot
+
+No synthetic dashboard screenshots are included in this repository. Once you deploy this stack to a live Datadog account with active APM trace data, capture a screenshot from the exported `dashboard_url` output and add it under `docs/images/`.
 
 ---
 

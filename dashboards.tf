@@ -47,7 +47,7 @@ resource "datadog_dashboard" "service_overview" {
   widget {
     servicemap_definition {
       service = var.service_name
-      env     = var.environment
+      filters = ["env:${var.environment}"]
       title   = "Upstream & Downstream Service Dependencies"
     }
   }
